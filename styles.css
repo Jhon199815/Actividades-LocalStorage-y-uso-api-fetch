@@ -1,0 +1,15 @@
+.candidate-photo {
+  max-height: 220px;
+  width: 100%;
+  object-fit: cover;
+  cursor: pointer;
+  border-radius: .75rem;
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+  transition: transform .25s ease, opacity .25s ease, box-shadow .25s ease;
+}
+.candidate-photo:hover {
+  transform: scale(1.04);
+  opacity: .95;
+  box-shadow: 0 10px 22px rgba(0,0,0,0.35);
+}
