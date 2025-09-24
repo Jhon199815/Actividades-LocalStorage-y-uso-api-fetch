@@ -1,9 +1,10 @@
-const url_candidatos = "https://raw.githubusercontent.com/CesarMCuellarCha/apis/main/candidatos.json";
+﻿const url_candidatos = "https://raw.githubusercontent.com/CesarMCuellarCha/apis/main/candidatos.json";
 const url_Admin = "https://raw.githubusercontent.com/CesarMCuellarCha/apis/main/administrador.json";
 
 if (!localStorage.getItem("electionStatus")) localStorage.setItem("electionStatus", "closed");
 
 const lblEstado = document.getElementById("lblEstado");
+const ESTADO_BADGE_BASE_CLASSES = "hero__status badge rounded-pill px-3 py-2 fs-6";
 const contCandidatos = document.getElementById("candidatos");
 const panelAdmin = document.getElementById("adminPanel");
 const btnAdmin = document.getElementById("btnAdmin");
@@ -17,16 +18,17 @@ let candidatos = [];
 let adminOK = false;
 
 const FOTOS_LOCALES = {
-  1: "img/1img.png",
-  2: "img/2mag.png",
-  3: "img/3mag.png",
+  1: "img/1img.jpg",
+  2: "img/2mag.jpg",
+  3: "img/3mag.jpg",
   4: "img/4mag.png",
 };
 
 function setEstadoBadge() {
   const st = localStorage.getItem("electionStatus");
+  if (!lblEstado) return;
   lblEstado.textContent = st === "open" ? "abiertas" : "cerradas";
-  lblEstado.className = "badge " + (st === "open" ? "bg-success" : "bg-secondary");
+  lblEstado.className = `${ESTADO_BADGE_BASE_CLASSES} ${st === "open" ? "badge-open" : "badge-closed"}`;
 }
 
 function pintarCandidatos() {
@@ -64,6 +66,7 @@ function pintarCandidatos() {
 }
 
 function actualizarResultados() {
+  if (!seccionResultados || !listaResultados) return;
   const st = localStorage.getItem("electionStatus");
   if (st === "open") { seccionResultados.classList.add("d-none"); return; }
   seccionResultados.classList.remove("d-none");
@@ -86,12 +89,12 @@ function actualizarResultados() {
 
 function votar(idCandidato) {
   const st = localStorage.getItem("electionStatus");
-  if (st !== "open") { alert("Las elecciones están cerradas."); return; }
+  if (st !== "open") { alert("Las elecciones estÃ¡n cerradas."); return; }
 
   const candidato = candidatos.find(c => c.id === idCandidato);
   if (!candidato) return;
 
-  const ok = confirm(`¿Seguro que deseas votar por: ${candidato.nombre || candidato.programa}?`);
+  const ok = confirm(`Â¿Seguro que deseas votar por: ${candidato.nombre || candidato.programa}?`);
   if (!ok) return;
 
   const key = `votes_${idCandidato}`;
@@ -113,7 +116,7 @@ contCandidatos.addEventListener("click", e => {
 btnAdmin.addEventListener("click", async () => {
   try {
     const doc = prompt("Usuario:");
-    const pass = prompt("Contraseña:");
+    const pass = prompt("ContraseÃ±a:");
     if (!doc || !pass) return;
 
     const res = await fetch(url_Admin);
@@ -124,7 +127,7 @@ btnAdmin.addEventListener("click", async () => {
       panelAdmin.classList.remove("d-none");
       alert("Acceso concedido.");
     } else {
-      alert("Credenciales inválidas.");
+      alert("Credenciales invÃ¡lidas.");
     }
   } catch (e) {
     alert("Error validando administrador.");
@@ -147,7 +150,7 @@ btnCerrar.addEventListener("click", () => {
 
 btnReiniciar.addEventListener("click", () => {
   if (!adminOK) { alert("Solo el administrador puede reiniciar."); return; }
-  if (!confirm("Esto borrará todos los votos. ¿Continuar?")) return;
+  if (!confirm("Esto borrarÃ¡ todos los votos. Â¿Continuar?")) return;
   candidatos.forEach(c => localStorage.removeItem(`votes_${c.id}`));
   localStorage.setItem("electionStatus", "closed");
   setEstadoBadge();
@@ -168,7 +171,7 @@ async function init() {
       foto: (c.foto && String(c.foto).trim()) || FOTOS_LOCALES[i + 1] || "img/4mag.png"
     }));
   } catch (e) {
-    alert("Error cargando candidatos. Se usarán valores por defecto.");
+    alert("Error cargando candidatos. Se usarÃ¡n valores por defecto.");
     candidatos = [
       { id: 1, nombre: "Candidato 1", programa: "Programa A", ficha: "12345", foto: FOTOS_LOCALES[1] },
       { id: 2, nombre: "Candidato 2", programa: "Programa B", ficha: "67890", foto: FOTOS_LOCALES[2] },
@@ -180,4 +183,8 @@ async function init() {
 }
 
 init();
+
+
+
+
 
