@@ -1,256 +1,144 @@
-﻿:root {
-  --bg-primary: radial-gradient(circle at 10% 10%, rgba(250, 252, 255, 0.95), rgba(216, 227, 255, 0.85)),
-                 linear-gradient(135deg, rgba(221, 232, 255, 0.95), rgba(235, 245, 255, 0.9));
-  --bg-card: rgba(255, 255, 255, 0.95);
-  --bg-card-light: rgba(244, 249, 255, 0.92);
-  --border-subtle: rgba(25, 39, 74, 0.1);
-  --text-main: #112240;
-  --text-soft: rgba(17, 34, 64, 0.7);
-  --accent: #4c6ef5;
-  --accent-strong: #3b5bdb;
-  --success-soft: rgba(101, 196, 139, 0.15);
-  --danger-soft: rgba(255, 133, 133, 0.16);
-  --radius-xl: 1.75rem;
-  --radius-md: 1.25rem;
-  --radius-sm: 0.85rem;
-  --transition-base: all 220ms ease;
-  --shadow-soft: 0 24px 36px rgba(15, 23, 42, 0.12);
-}
-
-* {
-  box-sizing: border-box;
-}
-
+﻿* { box-sizing: border-box; }
 body {
-  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: #eaf1ff;
-  color: var(--text-main);
-  min-height: 100vh;
   margin: 0;
-  line-height: 1.6;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  background: #f5f7fb;
+  color: #10223f;
+  line-height: 1.5;
 }
 
-.page-bg {
-  background-image: var(--bg-primary);
-  background-attachment: fixed;
-  background-size: cover;
-  background-position: center;
-}
-
-.page-shell {
-  position: relative;
-}
+.page-bg { background: #eef3ff; }
+.page-shell { padding: 0 12px; }
 
 .hero {
-  position: relative;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.08);
   overflow: hidden;
-  border-radius: var(--radius-xl);
-  background: var(--bg-card);
-  box-shadow: var(--shadow-soft);
 }
-
-.hero__gradient {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 15% 20%, rgba(76, 110, 245, 0.22), transparent 60%),
-              radial-gradient(circle at 90% 15%, rgba(59, 91, 219, 0.18), transparent 60%),
-              radial-gradient(circle at 40% 80%, rgba(79, 209, 197, 0.2), transparent 60%);
-  opacity: 0.9;
-  z-index: 1;
-}
-
-.hero .card-body {
-  position: relative;
-  z-index: 2;
-}
-
+.hero__gradient { display: none; }
 .hero__eyebrow {
-  background: rgba(76, 110, 245, 0.12);
-  border: 1px solid rgba(76, 110, 245, 0.25);
-  letter-spacing: 0.18em;
-  font-size: 0.78rem;
-  color: var(--accent-strong);
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #e6eeff;
+  color: #2f54eb;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
 }
-
-.hero__title {
-  font-family: "Space Grotesk", "Inter", sans-serif;
-  letter-spacing: -0.01em;
-}
-
-.hero__lead {
-  color: var(--text-soft);
-  max-width: 48ch;
-}
+.hero__title { letter-spacing: -.01em; }
+.hero__lead { color: #53627a; max-width: 48ch; }
 
 .hero__status {
-  background: rgba(76, 110, 245, 0.15);
-  border: 1px solid rgba(76, 110, 245, 0.35);
-  color: var(--accent-strong);
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #e6eeff;
+  color: #2f54eb;
   font-weight: 600;
+  font-size: 14px;
 }
 
 .badge-open {
-  background: var(--success-soft);
-  border: 1px solid rgba(73, 179, 120, 0.45);
+  background: #e8f5ee;
   color: #0f5132;
 }
-
 .badge-closed {
-  background: var(--danger-soft);
-  border: 1px solid rgba(229, 102, 102, 0.45);
-  color: #991b1b;
+  background: #fdecec;
+  color: #8a1c1c;
 }
 
 #btnAdmin {
   border-radius: 999px;
-  border-width: 2px;
-  padding-block: 0.45rem;
-  letter-spacing: 0.03em;
+  padding: 8px 14px;
   font-weight: 600;
-  transition: var(--transition-base);
 }
-
-#btnAdmin:hover {
-  background: var(--accent);
-  border-color: transparent;
-  color: #f8f9ff;
-  transform: translateY(-1px);
-}
+#btnAdmin:hover { opacity: .9; }
 
 .admin-panel {
-  border-radius: var(--radius-md);
-  background: var(--bg-card-light);
-  box-shadow: var(--shadow-soft);
-  color: var(--text-main);
+  background: #fafcff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.06);
+  color: #10223f;
 }
+.admin-panel .btn { border-radius: 8px; font-weight: 600; }
 
-.admin-panel .btn {
-  border-radius: var(--radius-sm);
-  font-weight: 600;
-}
-
-.section-heading__subtitle {
-  max-width: 50ch;
-}
+.section-heading__subtitle { max-width: 50ch; }
 
 #candidatos .card {
-  border-radius: var(--radius-md);
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  backdrop-filter: blur(6px);
-  transition: var(--transition-base);
-  box-shadow: 0 18px 26px rgba(15, 23, 42, 0.08);
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,.08);
+  box-shadow: 0 4px 12px rgba(0,0,0,.06);
   overflow: hidden;
-  color: var(--text-main);
+  transition: transform .15s ease;
 }
-
-#candidatos .card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(76, 110, 245, 0.35);
-  box-shadow: 0 28px 42px rgba(15, 23, 42, 0.12);
-}
-
+#candidatos .card:hover { transform: translateY(-4px); }
 #candidatos .card-header {
-  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-  background: rgba(76, 110, 245, 0.08);
-  color: var(--accent-strong);
+  background: #f2f6ff;
+  color: #2f54eb;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: .02em;
+  border-bottom: 1px solid rgba(0,0,0,.06);
 }
-
-#candidatos .card-footer {
-  border-top: 1px solid rgba(15, 23, 42, 0.08);
-  background: rgba(246, 249, 255, 0.75);
-}
+#candidatos .card-footer { background: #f8fbff; border-top: 1px solid rgba(0,0,0,.06); }
 
 .candidate-photo {
-  max-height: 210px;
   width: 100%;
+  max-height: 210px;
   object-fit: cover;
+  border-radius: 10px;
   cursor: pointer;
-  border-radius: var(--radius-md);
-  border: 1px solid rgba(25, 39, 74, 0.12);
-  box-shadow: 0 16px 26px rgba(15, 23, 42, 0.12);
-  transition: transform 220ms ease, opacity 220ms ease, box-shadow 220ms ease;
-}
-
-.candidate-photo:hover {
-  transform: scale(1.03);
-  opacity: 0.97;
-  box-shadow: 0 22px 36px rgba(15, 23, 42, 0.18);
 }
 
 .results {
-  border-radius: var(--radius-md);
-  background: var(--bg-card);
-  box-shadow: var(--shadow-soft);
-  color: var(--text-main);
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.06);
+  color: #10223f;
 }
-
 .results__list .list-group-item {
-  background: rgba(248, 250, 255, 0.82);
-  border: 1px solid rgba(25, 39, 74, 0.08);
-  color: var(--text-main);
-  border-radius: var(--radius-sm);
-  margin-bottom: 0.75rem;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding-block: 0.85rem;
+  justify-content: space-between;
+  background: #f9fbff;
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 8px;
+  margin-bottom: 10px;
+  padding: 10px 12px;
 }
-
 .results__list .badge {
-  background: var(--accent);
-  color: #f8faff;
+  background: #2f54eb;
+  color: #fff;
   font-weight: 700;
   min-width: 3rem;
 }
 
-.empty-state__icon {
-  font-size: 2.5rem;
-  opacity: 0.75;
-}
+.empty-state__icon { font-size: 2rem; opacity: .75; }
 
 .info {
-  border-radius: var(--radius-md);
-  box-shadow: 0 16px 28px rgba(15, 23, 42, 0.08);
-  background: var(--bg-card);
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.06);
 }
-
 .info .card-body {
-  border-radius: inherit;
-  border: 1px solid rgba(25, 39, 74, 0.08);
-  background: rgba(248, 250, 255, 0.86);
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 12px;
+  background: #fbfdff;
 }
-
-.info li span {
-  display: inline-block;
-  width: 1.5rem;
-}
+.info li span { display: inline-block; width: 1.5rem; }
 
 .site-footer {
-  color: var(--text-soft);
-  border-top: 1px solid rgba(25, 39, 74, 0.1);
+  color: #6b7a91;
+  border-top: 1px solid rgba(0,0,0,.1);
 }
-
-.site-footer p {
-  margin: 0;
-}
+.site-footer p { margin: 0; }
 
 @media (max-width: 767px) {
-  .hero {
-    border-radius: var(--radius-md);
-  }
-
-  .hero__title {
-    font-size: 2rem;
-  }
-
-  .hero__lead {
-    font-size: 0.95rem;
-  }
-
-  #candidatos .card {
-    border-radius: 1.1rem;
-  }
+  .hero { border-radius: 12px; }
+  .hero__title { font-size: 1.75rem; }
+  .hero__lead { font-size: .95rem; }
+  #candidatos .card { border-radius: 10px; }
 }
